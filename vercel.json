@@ -1,14 +1,9 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "dh.xjd123.com"
-        }
-      ],
-      "destination": "/dh/$1"
+      "src": "/(.*)",
+      "host": "dh.xjd123.com",
+      "dest": "/dh/$1"
     }
   ]
 }
