@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "dh.xjd123.com"
+        }
+      ],
+      "destination": "/dh/$1"
+    }
+  ]
+}
