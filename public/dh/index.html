@@ -133,6 +133,10 @@ header .stat { font-size: .95rem; color: var(--text-secondary); margin-top: 4px;
 .card:hover .card-name { text-decoration: underline; }
 .card-desc { font-size: .92rem; color: var(--text-secondary); flex: 1; }
 .card-domain { font-size: .85rem; color: var(--text-secondary); margin-top: 6px; word-break: break-all; }
+.card-text { cursor: default; }
+.card-text:hover { box-shadow: var(--shadow); transform: none; border-color: var(--border); }
+.card-text .card-name { color: var(--text); }
+.card-text:hover .card-name { text-decoration: none; }
 
 /* Footer */
 footer {
@@ -207,6 +211,7 @@ var categories = [
   { key:"analytics",  label:"分析与数据" },
   { key:"keyword",     label:"关键词分析" },
   { key:"seo",        label:"SEO 工具" },
+  { key:"backlink",   label:"外链" },
   { key:"monitor",    label:"网站监控" },
   { key:"network",    label:"IP & 网络" },
   { key:"ai-image",   label:"AI 图片" },
@@ -312,6 +317,16 @@ var sites = [
 
   // ---- SEO 工具 (1) ----
   { name:"Screaming Frog", url:"https://www.screamingfrog.co.uk/", desc:"网站 SEO 爬虫工具，检测技术 SEO 问题，定位 Sitemap 文件", category:"seo" },
+
+  // ---- 外链 (8) — 按流量从高到低 ----
+  { name:"Medium", url:"https://medium.com/", desc:"【发布客座文章】全球知名写作平台，零门槛发布署名文章获取外链", category:"backlink" },
+  { name:"Forbes", url:"https://www.forbes.com/", desc:"【发布客座文章】福布斯，全球顶级商业媒体，可通过 Forbes Council 等发布署名文章", category:"backlink" },
+  { name:"HubSpot", url:"https://www.hubspot.com/", desc:"【制作链接诱饵】免费 Website Grader、Make My Persona 等工具，经典链接诱饵案例", category:"backlink" },
+  { name:"Product Hunt", url:"https://www.producthunt.com/", desc:"【提交到导航站】全球最大产品发布与发现社区，提交产品获取曝光与外链", category:"backlink" },
+  { name:"Toolify.ai", url:"https://www.toolify.ai/", desc:"【提交到导航站】全球最大 AI 工具导航站之一，收录 AI 产品并导流", category:"backlink" },
+  { name:"TinyPNG", url:"https://tinypng.com/", desc:"【制作链接诱饵】免费图片压缩工具，实用小工具带来大量自然外链", category:"backlink" },
+  { name:"搜外友链", url:"https://didi.seowhy.com/", desc:"【交换友链】国内知名友情链接交换、交易与监控平台", category:"backlink" },
+  { name:"站长之家", url:"https://www.chinaz.com/", desc:"【交换友链】国内老牌站长平台，提供友链交换板块与网站权重查询", category:"backlink" },
 
   // ---- 网站监控 (2) — 按流量从高到低 ----
   { name:"Visualping", url:"https://visualping.io/", desc:"网页变化监控，自动截图对比并发送通知，可监控 Sitemap 更新", category:"monitor" },
@@ -518,7 +533,7 @@ function getVisibleSites() {
     if (currentCategory !== "all" && s.category !== currentCategory) return false;
     if (currentSearch) {
       var q = currentSearch.toLowerCase();
-      return (s.name + s.desc + s.url).toLowerCase().indexOf(q) !== -1;
+      return (s.name + s.desc + (s.url || "")).toLowerCase().indexOf(q) !== -1;
     }
     return true;
   });
@@ -558,6 +573,14 @@ function renderContent() {
 }
 
 function cardHtml(s) {
+  if (!s.url) {
+    return (
+      '<div class="card card-text">' +
+      '<div class="card-name">' + esc(s.name) + '</div>' +
+      '<div class="card-desc">' + esc(s.desc) + '</div>' +
+      '</div>'
+    );
+  }
   var host = s.url.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
   return (
     '<a href="' + s.url + '" target="_blank" rel="noopener noreferrer" class="card">' +
